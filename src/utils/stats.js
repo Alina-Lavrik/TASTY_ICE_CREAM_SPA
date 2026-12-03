@@ -1,5 +1,5 @@
 // ---------- СТАТИСТИКА (LocalStorage) ----------
-export const STATS_KEY = 'icecream_stats';
+export const ICE_STATS_KEY = 'ice_stats_key';
 
 export const getDefaultStats = () => ({
     products: {}
@@ -7,7 +7,7 @@ export const getDefaultStats = () => ({
 
 export const loadStats = () => {
     try {
-        const raw = localStorage.getItem(STATS_KEY);
+        const raw = localStorage.getItem(ICE_STATS_KEY);
         if (raw) {
             const parsed = JSON.parse(raw);
             if (!parsed.products) {
@@ -23,7 +23,7 @@ export const loadStats = () => {
 
 
 export const saveStats = (stats) => {
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+    localStorage.setItem(ICE_STATS_KEY, JSON.stringify(stats));
 };
 
 /**
