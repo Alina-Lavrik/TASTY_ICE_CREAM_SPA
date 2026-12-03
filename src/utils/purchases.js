@@ -1,11 +1,11 @@
 // ---------- ИСТОРИЯ ПОКУПОК (LocalStorage) ----------
 
-const PURCHASES_KEY = 'icecream_purchases';
+const SALE_KEY = 'icecream_sales';
 export const PLAN_PER_PRODUCT = 5; // План: 5 штук каждого наименования за период
 
 export const loadPurchases = () => {
     try {
-        const raw = localStorage.getItem(PURCHASES_KEY);
+        const raw = localStorage.getItem(SALE_KEY);
         return raw ? JSON.parse(raw) : [];
     } catch {
         return [];
@@ -13,7 +13,7 @@ export const loadPurchases = () => {
 };
 
 export const savePurchases = (purchases) => {
-    localStorage.setItem(PURCHASES_KEY, JSON.stringify(purchases));
+    localStorage.setItem(SALE_KEY, JSON.stringify(purchases));
 };
 
 /**
