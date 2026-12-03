@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from '../utils/auth';
+import { useNavigate } from 'react-router-dom';
 
 // Компонент регистрации/входа
     const AuthPage = () => {
@@ -11,6 +12,7 @@ import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from '../utils/a
         const [error, setError] = useState('');
         const [success, setSuccess] = useState('');
         const [currentUser, setCurrentUser] = useState(getCurrentUser());
+        const navigate = useNavigate();
 
         const handleSubmit = (error) => {
             error.preventDefault();
@@ -25,7 +27,8 @@ import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from '../utils/a
                     setCurrentUser(user);
                     setSuccess('Вход выполнен успешно!');
                     setTimeout(() => {
-                        window.location.href = '/';
+                        navigate('/');
+                        // window.location.href = '/';
                     }, 1000);
                 } else {
                     setError('Неверный логин или пароль');
@@ -51,7 +54,8 @@ import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from '../utils/a
                 setCurrentUser(newUser);
                 setSuccess('Регистрация успешна!');
                 setTimeout(() => {
-                    window.location.href = '/';
+                    navigate('/');
+                    // window.location.href = '/';
                 }, 1000);
             }
         };
@@ -59,7 +63,8 @@ import { getUsers, saveUsers, getCurrentUser, saveCurrentUser } from '../utils/a
         const handleLogout = () => {
             saveCurrentUser(null);
             setCurrentUser(null);
-            window.location.href = '/';
+            navigate('/');
+            // window.location.href = '/';
         };
 
         if (currentUser) {
